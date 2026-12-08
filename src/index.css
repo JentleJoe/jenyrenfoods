@@ -13,85 +13,83 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    /* Keep anchored headings clear of the fixed navbar */
+    scroll-padding-top: 6rem;
   }
-  
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     font-family: 'Inter Variable', 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.6;
-    background-color: #F8F5F0; /* Warm cream background */
-    color: #3D2F1F; /* Rich brown text */
+    background-color: theme('colors.cream.100');
+    color: theme('colors.brown.700');
+  }
+
+  /* One focus ring for the whole site, drawn from the palette */
+  :focus-visible {
+    outline: 2px solid theme('colors.brown.800');
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-honey-500 text-brown-800 px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:bg-honey-600 hover:shadow-lg transform hover:-translate-y-1 border-2 border-honey-500 hover:border-honey-600 active:scale-95;
+    @apply bg-honey-500 text-brown-800 px-6 py-3 rounded-full font-semibold border-2 border-honey-500
+      transition-[background-color,border-color,box-shadow,transform] duration-300
+      hover:bg-honey-600 hover:border-honey-600 hover:shadow-lg
+      motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95;
   }
-  
+
   .btn-secondary {
-    @apply bg-cream-100 text-brown-600 border-2 border-brown-400 px-6 py-3 rounded-full font-medium transition-all duration-300 hover:bg-cream-200 hover:border-brown-500 hover:shadow-lg transform hover:-translate-y-1 active:scale-95;
+    @apply bg-cream-100 text-brown-600 border-2 border-brown-400 px-6 py-3 rounded-full font-medium
+      transition-[background-color,border-color,box-shadow,transform] duration-300
+      hover:bg-cream-200 hover:border-brown-500 hover:shadow-lg
+      motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95;
   }
-  
+
+  /* Static card surface */
   .card {
-    @apply bg-cream-50 rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 border border-cream-300;
+    @apply bg-cream-50 rounded-2xl shadow-lg overflow-hidden border border-cream-300;
   }
-  
+
+  /* Only cards that are clickable lift on hover */
+  .card-interactive {
+    @apply transition-[box-shadow,transform] duration-300 hover:shadow-xl motion-safe:hover:-translate-y-1;
+  }
+
   .section-padding {
     @apply py-16 px-4 sm:px-6 lg:px-8;
   }
-  
+
   .container-custom {
     @apply max-w-7xl mx-auto;
   }
-  
-  .text-gradient {
-    @apply bg-gradient-to-r from-honey-600 to-honey-800 bg-clip-text text-transparent;
+
+  /* Accent words in headings: solid honey-900, readable at heading sizes (≥3:1) */
+  .text-accent {
+    @apply text-honey-900;
   }
-  
-  .text-brown-gradient {
-    @apply bg-gradient-to-r from-brown-600 to-brown-800 bg-clip-text text-transparent;
-  }
-  
+
   .bg-warm-gradient {
     @apply bg-gradient-to-br from-cream-100 to-cream-200;
   }
-  
+
   .bg-honey-gradient {
     @apply bg-gradient-to-r from-honey-500 to-honey-600;
   }
-  
+
   .bg-brown-gradient {
     @apply bg-gradient-to-br from-brown-700 to-brown-800;
   }
 }
 
-@layer utilities {
-  .animation-delay-200 {
-    animation-delay: 200ms;
-  }
-  
-  .animation-delay-400 {
-    animation-delay: 400ms;
-  }
-  
-  .animation-delay-600 {
-    animation-delay: 600ms;
-  }
-}
-
-/* Custom animations */
-@keyframes ripple {
-  0% {
-    transform: scale(0);
-    opacity: 0.5;
-  }
-  100% {
-    transform: scale(4);
-    opacity: 0;
-  }
-}
-
+/* Scroll cue in the hero */
 @keyframes scroll-indicator {
   0%, 100% {
     transform: translateY(0);
@@ -103,126 +101,34 @@
   }
 }
 
-@keyframes text-shimmer {
-  0% {
-    background-position: 200% center;
-  }
-  100% {
-    background-position: -200% center;
-  }
-}
-
-@keyframes star-twinkle {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.2);
-    opacity: 0.8;
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(217, 164, 65, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 20px 5px rgba(217, 164, 65, 0.2);
-  }
-}
-
-@keyframes slide-in-up {
-  0% {
-    transform: translateY(20px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes fade-in {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-.animate-ripple {
-  animation: ripple 0.6s ease-out forwards;
-}
-
 .animate-scroll-indicator {
   animation: scroll-indicator 1.5s ease-in-out infinite;
 }
 
-.animate-text-shimmer {
-  animation: text-shimmer 3s ease-in-out infinite;
+/*
+ * Scroll reveal (AnimatedSection). Content is always fully visible; as a
+ * section enters the viewport it settles up into place. Transform only (no
+ * fade) so text never sits at partial opacity and contrast is never reduced.
+ * Driven by the scroll timeline: compositor-only, no JavaScript, and it never
+ * hides prerendered content.
+ */
+@keyframes reveal {
+  from {
+    transform: translateY(2rem);
+  }
+  to {
+    transform: none;
+  }
 }
 
-.animate-star-twinkle {
-  animation: star-twinkle 0.5s ease-in-out;
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-.animate-slide-in-up {
-  animation: slide-in-up 0.5s ease-out forwards;
-}
-
-.animate-fade-in {
-  animation: fade-in 0.5s ease-out forwards;
-}
-
-/* Interactive hover effects */
-.hover-lift {
-  @apply transition-transform duration-300;
-}
-
-.hover-lift:hover {
-  @apply -translate-y-1;
-}
-
-.hover-glow {
-  @apply transition-shadow duration-300;
-}
-
-.hover-glow:hover {
-  box-shadow: 0 0 20px rgba(217, 164, 65, 0.3);
-}
-
-/* Focus visible styles for accessibility */
-.focus-ring {
-  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-honey-500 focus-visible:ring-offset-2;
-}
-
-/* Smooth image loading */
-.img-loading {
-  @apply bg-cream-200 animate-pulse;
-}
-
-/* Glass morphism effect */
-.glass {
-  @apply bg-white/70 backdrop-blur-md border border-white/20;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal both cubic-bezier(0.16, 1, 0.3, 1);
+      animation-timeline: view();
+      animation-range: entry 0% entry 12rem;
+    }
+  }
 }
 
 /* Text selection */

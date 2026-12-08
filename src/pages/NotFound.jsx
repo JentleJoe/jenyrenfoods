@@ -1,37 +1,36 @@
 import { Link } from 'react-router-dom';
-import { Home, ArrowLeft } from 'lucide-react';
+import { Home, Package, Phone } from 'lucide-react';
 
 const NotFound = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-secondary-50 to-earth-50 flex items-center justify-center px-4">
-      <div className="text-center">
-        <div className="mb-8">
-          <div className="text-8xl md:text-9xl font-bold text-secondary-600 mb-4">404</div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Oops! Page Not Found
-          </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-md mx-auto">
-            The page you&apos;re looking for doesn&apos;t exist. It might have been moved, 
-            deleted, or you entered the wrong URL.
-          </p>
-        </div>
-        
+    <div className="min-h-screen bg-warm-gradient flex items-center justify-center px-4 pt-28 pb-16">
+      <div className="text-center max-w-xl">
+        <p className="text-8xl md:text-9xl font-bold text-honey-900 mb-4 tabular-nums" aria-hidden="true">404</p>
+        <h1 className="text-3xl md:text-4xl font-bold text-brown-900 mb-4 text-balance">
+          Page not found
+        </h1>
+        <p className="text-xl text-brown-600 mb-8 text-pretty">
+          The page you&apos;re looking for doesn&apos;t exist. It may have moved, or the address may be mistyped.
+        </p>
+
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link 
-            to="/" 
-            className="inline-flex items-center px-6 py-3 bg-secondary-600 text-white font-medium rounded-lg hover:bg-secondary-700 transition-colors"
-          >
-            <Home className="w-5 h-5 mr-2" />
-            Go Home
+          <Link to="/" className="btn-primary inline-flex items-center justify-center">
+            <Home className="w-5 h-5 mr-2" aria-hidden="true" />
+            Go to homepage
           </Link>
-          <button 
-            onClick={() => window.history.back()}
-            className="inline-flex items-center px-6 py-3 border border-secondary-600 text-secondary-600 font-medium rounded-lg hover:bg-secondary-50 transition-colors"
-          >
-            <ArrowLeft className="w-5 h-5 mr-2" />
-            Go Back
-          </button>
+          <Link to="/products" className="btn-secondary inline-flex items-center justify-center">
+            <Package className="w-5 h-5 mr-2" aria-hidden="true" />
+            Browse products
+          </Link>
         </div>
+
+        <p className="mt-8 text-brown-600">
+          Looking for something specific?{' '}
+          <Link to="/contact" className="inline-flex items-center gap-1 font-semibold text-brown-800 underline decoration-honey-500 decoration-2 underline-offset-4 hover:text-brown-900">
+            <Phone className="w-4 h-4" aria-hidden="true" />
+            Contact us
+          </Link>
+        </p>
       </div>
     </div>
   );

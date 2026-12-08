@@ -1,69 +1,14 @@
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
-
 /**
- * Wrapper component that adds scroll-triggered animations to children
+ * Scroll reveal with no JavaScript.
+ *
+ * Content is fully visible in the prerendered HTML. The `.reveal` class
+ * (index.css) adds a scroll-driven fade only in browsers that support
+ * `animation-timeline: view()` and only when the visitor has not asked for
+ * reduced motion, so it never delays first paint or LCP and costs no
+ * main-thread work.
  */
-const AnimatedSection = ({ 
-  children, 
-  animation = 'fade-up', 
-  delay = 0, 
-  duration = 600,
-  className = '',
-  threshold = 0.1,
-  as: Component = 'div'
-}) => {
-  const [ref, isVisible] = useScrollAnimation({ threshold });
-
-  const animations = {
-    'fade-up': {
-      initial: 'opacity-0 translate-y-8',
-      animate: 'opacity-100 translate-y-0',
-    },
-    'fade-down': {
-      initial: 'opacity-0 -translate-y-8',
-      animate: 'opacity-100 translate-y-0',
-    },
-    'fade-left': {
-      initial: 'opacity-0 translate-x-8',
-      animate: 'opacity-100 translate-x-0',
-    },
-    'fade-right': {
-      initial: 'opacity-0 -translate-x-8',
-      animate: 'opacity-100 translate-x-0',
-    },
-    'fade': {
-      initial: 'opacity-0',
-      animate: 'opacity-100',
-    },
-    'scale': {
-      initial: 'opacity-0 scale-95',
-      animate: 'opacity-100 scale-100',
-    },
-    'scale-up': {
-      initial: 'opacity-0 scale-90',
-      animate: 'opacity-100 scale-100',
-    },
-    'blur': {
-      initial: 'opacity-0 blur-sm',
-      animate: 'opacity-100 blur-0',
-    },
-  };
-
-  const selectedAnimation = animations[animation] || animations['fade-up'];
-  const animationClass = isVisible ? selectedAnimation.animate : selectedAnimation.initial;
-
-  return (
-    <Component
-      ref={ref}
-      className={`transition-all ease-out ${className} ${animationClass}`}
-      style={{
-        transitionDuration: `${duration}ms`,
-        transitionDelay: `${delay}ms`,
-      }}
-    >
-      {children}
-    </Component>
-  );
-};
+const AnimatedSection = ({ children, className = '', as: Component = 'div' }) => (
+  <Component className={`reveal ${className}`}>{children}</Component>
+);
 
 export default AnimatedSection;

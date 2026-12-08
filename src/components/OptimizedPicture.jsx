@@ -1,5 +1,3 @@
-/* eslint-disable react/prop-types */
-
 const OptimizedPicture = ({
   picture,
   alt,
@@ -34,6 +32,9 @@ const OptimizedPicture = ({
         className={className}
         loading={loading}
         decoding={decoding}
+        // React 18 does not know the camelCase `fetchPriority` prop; the
+        // lowercase attribute is passed through to the DOM as-is.
+        // eslint-disable-next-line react/no-unknown-property
         fetchpriority={fetchPriority}
         {...imgProps}
       />
